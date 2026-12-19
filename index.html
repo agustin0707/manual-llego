@@ -953,7 +953,7 @@ const G=['#F7F4F8','#E9DAE9','#D7B6D5','#C08ABC','#A4569F','#84187C','#691573','
 // aviso breve
 const av=$('#av');let tav;const avisa=t=>{av.textContent=t;av.classList.add('si');clearTimeout(tav);tav=setTimeout(()=>av.classList.remove('si'),2200)};
 // descargas: con el permiso del visor o, en un sitio propio, con un enlace normal
-let dl=null;const enVisor=!!window.claude?.use;if(enVisor)window.claude.use('downloads').then(d=>dl=d).catch(()=>{});
+let dl=null;const enVisor=!!window.__notas?.use;if(enVisor)window.__notas.use('downloads').then(d=>dl=d).catch(()=>{});
 const baja=async(blob,nombre)=>{
   if(dl){try{await dl.save({filename:nombre,data:blob});avisa('Listo, '+nombre)}catch(e){avisa('No se guardó el archivo')}return}
   if(enVisor){avisa('La descarga no está disponible en esta vista');return}
@@ -1287,7 +1287,7 @@ abreN({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:Math.m
 let rq=0;const re=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(coloca)};addEventListener('resize',re);addEventListener('scroll',()=>{if(capa.firstChild)re()},{passive:true});new ResizeObserver(re).observe(ma);ma.addEventListener('transitionend',re);
 const lee=()=>{try{const v=JSON.parse(localStorage.getItem(K));if(v){N=v.N||{};P=new Set(v.P||[])}}catch(e){}};
 const listo=()=>{document.body.classList.add('revisor');nt.hidden=false;pinta();[...P].forEach(envia)};
-(async()=>{if(prueba){lee();return listo()}let d=null;try{d=window.claude&&await window.claude.use('db')}catch(e){}if(!d)return;
+(async()=>{if(prueba){lee();return listo()}let d=null;try{d=window.__notas&&await window.__notas.use('db')}catch(e){}if(!d)return;
 let vio=false;d.collection('notas').onSnapshot(q=>{if(!vio){vio=true;lee();db=d}const ids=new Set();q.docs.forEach(x=>{ids.add(x.id);if(!P.has(x.id))N[x.id]={...x.data(),id:x.id}});if(!q.metadata||!q.metadata.fromCache)for(const i in N)if(!ids.has(i)&&!P.has(i))delete N[i];if(nt.hidden)listo();else pinta()},()=>{})})()}
 }</script><script>/* Llegó · animación de títulos de capítulo, ronda 2. Sin librerías. Se arma con arma.py
    Uso: <h2 data-anim="voz-1">La <b>voz</b></h2> + titulos.css + este archivo.
